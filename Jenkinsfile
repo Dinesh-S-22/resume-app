@@ -8,12 +8,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git 'https://github.com/Dinesh-S-22/resume-app'
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t $IMAGE_NAME .'
@@ -23,14 +17,9 @@ pipeline {
         stage('Deploy with Docker Compose') {
             steps {
                 sh '''
-                # Stop existing containers (if any)
-                docker-compose -f $COMPOSE_FILE down || true
-
-                # Remove old unused images (optional cleanup)
+                docker-compose down || true
                 docker system prune -f
-
-                # Start containers with fresh build
-                docker-compose -f $COMPOSE_FILE up -d --build
+                docker-compose up -d --build
                 '''
             }
         }
