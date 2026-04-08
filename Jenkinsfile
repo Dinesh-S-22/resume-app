@@ -17,7 +17,7 @@ pipeline {
         stage('Deploy with Docker Compose') {
             steps {
                 sh '''
-                docker-compose down || true
+                docker-compose down --volumes --remove-orphans || true
                 docker system prune -f
                 docker-compose up -d --build
                 '''
