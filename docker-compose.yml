@@ -3,7 +3,6 @@ version: '3'
 services:
   mysql:
     image: mysql:5.7
-    container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: mydb
@@ -14,7 +13,6 @@ services:
 
   flask-app:
     build: .
-    container_name: flask-app
     ports:
       - "5000:5000"
     depends_on:
